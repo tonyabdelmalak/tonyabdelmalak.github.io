@@ -411,6 +411,8 @@ def main():
             "number": latest["no"], "slug": latest["slug"], "date": str(latest["date"]), "subject": f"Detours No. {latest['no']}: {latest['title']}",
             "dek": latest["dek"], "html": email_html(latest), "text": email_text(latest)}))
     refresh_home(posts)
+    if not PREVIEW:
+        subprocess.run([sys.executable, str(ROOT / "tools/sitemap.py")], check=True)
     if "--og" in sys.argv:
         render_og(chrono)
     print(f"Built {len(posts)} post(s){' (preview: drafts included)' if PREVIEW else ''}")
