@@ -157,7 +157,8 @@
   background: var(--cw-scroll-bg);
   padding: 16px;
   height: 360px;
-  max-height: 60vh;
+  max-height: min(60vh, calc(100vh - 352px));
+  max-height: min(60dvh, calc(100dvh - 352px));
   overflow-y: auto; overflow-x: hidden;
   scroll-behavior: smooth;
 }
@@ -259,6 +260,10 @@
 .cw-send:focus-visible{ outline:2px solid #fff; outline-offset:2px; }
 .cw-send:disabled{ opacity:.6; cursor:not-allowed; }
 .cw-send svg{ width:20px; height:20px; fill:#fff; display:block; }
+
+/* Where messages go */
+.cw-fine{ margin:0; padding:0 14px 12px; background:#fff; color:#4b5563; font-size:12.5px; line-height:1.4; }
+.cw-fine a{ color:#0f766e; font-weight:600; }
 
 /* Responsive */
 @media (max-width: 520px) {

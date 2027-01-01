@@ -64,7 +64,7 @@ async def main():
         ok(f"Carousel arrows move ({rails} carousels)", rails and moved == rails, f"{moved}/{rails}")
 
         # Chat end to end (real reply from the live chat service)
-        await d.click(".portrait__chip")
+        await d.click("[data-open-chat]")
         await d.wait_for_timeout(800)
         panel = await d.evaluate("!!document.querySelector('.cw-open') && document.querySelector('.cw-messages').getBoundingClientRect().height>0")
         ok("Chat opens from 'Chat with me'", panel)

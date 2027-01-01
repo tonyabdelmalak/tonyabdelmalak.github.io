@@ -32,3 +32,11 @@ The product sites (CareerPaver, Lumira) use Inter at heavy weights with app-styl
 - Baymard, optimal line length: https://baymard.com/blog/line-length-readability
 - web.dev, animation and motion: https://web.dev/learn/accessibility/motion
 - Gausen et al., Disclosure By Design: https://arxiv.org/abs/2603.16874
+
+# January 2027: second pass
+
+- **Home page** has its own stylesheet, `assets/css/home.css`, scoped to `<main class="home">`. `site.css` keeps what every page shares.
+- **Latest Detours on the home page** still sits between the `detours:latest` comments. `tools/detours/build.py` writes it, so publishing works as before.
+- **Lumira's App Store button** is in `index.html` inside a comment marked LUMIRA LAUNCH. On launch day, delete the two marked lines. Until then the page does not say Lumira is on the App Store.
+- **Real results and sample data are kept apart.** 24% and 28% appear only next to Quibi and Roadr. The report pages show only numbers from their own sample data. Source: FTC, Advertising FAQs for small business, https://www.ftc.gov/business-guidance/resources/advertising-faqs-guide-small-business
+- **Privacy page** at `/privacy/`, linked from every footer, the Detours sign-up and the chat. Source: California Business and Professions Code 22575, https://california.public.law/codes/business_and_professions_code_section_22575. Update it when the sign-up or chat service changes.

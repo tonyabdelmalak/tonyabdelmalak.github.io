@@ -6,9 +6,9 @@ status: published
 number: 1
 facts: [S1, S2, S3, S4, S5, T1, T2, T3, T4, S8, S9]
 sources:
-  - label: "U.S. Bureau of Labor Statistics, National Longitudinal Survey of Youth 1979 (number of jobs held, ages 18 to 50)"
-    url: https://www.bls.gov/blog/2018/why-this-counts-tracking-workers-over-time.htm
-    figures: ["11.9", "1957", "1964", "18", "50", "30"]
+  - label: "U.S. Bureau of Labor Statistics, National Longitudinal Survey of Youth 1979 (number of jobs held, ages 18 to 58)"
+    url: https://www.bls.gov/opub/ted/2025/people-born-from-1957-to-1964-held-an-average-of-12-9-jobs-from-ages-18-to-58.htm
+    figures: ["12.9", "1957", "1964", "18", "58", "30"]
 date: 2026-11-13
 ---
 
@@ -26,7 +26,7 @@ Same conversation. I'd just switched chairs.
 
 Here's what I wish someone had told me earlier. A change in title doesn't mean you changed direction. It usually means you found a new angle on the thing you were already paying attention to.
 
-That kind of path is far more common than it feels from the inside. The Bureau of Labor Statistics has tracked the same group of Americans, born between 1957 and 1964, for decades. On average they held 11.9 jobs between the ages of 18 and 50. Most of those moves happened early, but they didn't stop at 30.
+That kind of path is far more common than it feels from the inside. The Bureau of Labor Statistics has tracked the same group of Americans, born between 1957 and 1964, for decades. On average they held 12.9 jobs between the ages of 18 and 58. Most of those moves happened early, but they didn't stop at 30.
 
 So if your résumé has a few turns in it, you're not the exception. You're most people.
 

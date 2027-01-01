@@ -38,7 +38,7 @@ The fair counterpoint: the same research found that about one in five hiring man
 
 ## Two sentences, then move on
 
-My read, having sat on both sides of the table: the gap is rarely the problem. The nervous five-minute explanation is.
+From what I saw on both sides of the table, the gap is rarely the problem. The nervous five-minute explanation is.
 
 If you have a stretch you'd rather not explain, try this:
 
