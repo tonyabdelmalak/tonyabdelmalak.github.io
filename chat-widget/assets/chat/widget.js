@@ -184,6 +184,11 @@
          <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M2 2 L18 10 L2 18 L2 11 L11 10 L2 9 Z"></path></svg>
        </button>`;
     root.appendChild(form);
+
+    const fine = document.createElement("p");
+    fine.className = "cw-fine";
+    fine.innerHTML = 'Messages go to an AI provider to get an answer. <a href="/privacy/#chat">Privacy</a>';
+    root.appendChild(fine);
     UI.form = form;
     UI.input = form.querySelector("#cw-input");
     UI.send = form.querySelector("#cw-send");
@@ -403,12 +408,14 @@
     OPEN = false;
     UI.root.style.display = "none";
     document.documentElement.classList.remove("cw-open");
+    UI.launcher.focus();
   }
 
   function bindEvents() {
     on(UI.launcher, "click", openChat);
     on(UI.close, "click", closeChat);
     on(UI.form, "submit", onSubmit);
+    on(document, "keydown", (e) => { if (e.key === "Escape") closeChat(); });
     on(UI.input, "keydown", (e) => {
       if (e.key === "Enter" && !e.shiftKey) {
         e.preventDefault();

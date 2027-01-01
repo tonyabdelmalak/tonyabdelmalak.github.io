@@ -27,6 +27,7 @@ NAV = """  <a class="skip-link" href="#main">Skip to content</a>
           <li><a class="nav__link" href="/#about">About</a></li>
           <li><a class="nav__link" href="/#products">Products</a></li>
           <li><a class="nav__link" href="/#experience">Experience</a></li>
+          <li><a class="nav__link" href="/detours/">Detours</a></li>
           <li><a class="nav__link is-active" href="/#analytics">Analytics</a></li>
           <li><a class="nav__link" href="/#skills">Skills</a></li>
           <li><a class="nav__link" href="https://www.linkedin.com/in/tony-abdelmalak" target="_blank" rel="noopener">LinkedIn</a></li>
@@ -39,20 +40,21 @@ NAV = """  <a class="skip-link" href="#main">Skip to content</a>
 
 FOOT = """  <footer class="footer">
     <div class="container footer__inner">
-      <p>&copy; <span data-year>2026</span> Tony Abdelmalak · Los Angeles</p>
+      <p>&copy; <span data-year>2027</span> Tony Abdelmalak · Los Angeles</p>
       <ul class="footer__links">
         <li><a href="/">Home</a></li>
         <li><a href="/#analytics">All reports</a></li>
         <li><a href="https://www.linkedin.com/in/tony-abdelmalak" target="_blank" rel="noopener">LinkedIn</a></li>
+        <li><a href="/privacy/">Privacy</a></li>
       </ul>
     </div>
   </footer>
   <script src="https://cdn.plot.ly/plotly-cartesian-2.35.2.min.js" defer></script>
   <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js" defer></script>
-  <script src="/assets/js/site.js?v=20261113" defer></script>
-  <script src="/assets/js/report.js?v=20261113" defer></script>
-  <link rel="stylesheet" href="/chat-widget/assets/chat/widget.css?v=20261113">
-  <script defer src="/chat-widget/assets/chat/widget.js?v=20261113" data-autostart></script>"""
+  <script src="/assets/js/site.js?v=20270101a" defer></script>
+  <script src="/assets/js/report.js?v=20270101a" defer></script>
+  <link rel="stylesheet" href="/chat-widget/assets/chat/widget.css?v=20270101a">
+  <script defer src="/chat-widget/assets/chat/widget.js?v=20270101a" data-autostart></script>"""
 
 ALL = {}  # slug -> (title, kicker, blurb) for "more reports"
 
@@ -73,11 +75,11 @@ def table(headers, rows, num_cols=()):
     return f'<div class="table-wrap" tabindex="0" role="region" aria-label="Data table"><table class="data"><thead><tr>{th}</tr></thead><tbody>{trs}</tbody></table></div>'
 
 def page(slug, title, kicker, blurb, summary, kpis, sections, datanote, sources, extra_head=""):
+    # `sources` records where each number came from, for whoever edits this file. It is not shown on the page.
     ALL[slug] = (title, kicker, blurb)
     toc = "".join(f'<li><a href="#{s[0]}">{esc(s[1])}</a></li>' for s in sections)
     body = "".join(f'<section id="{s[0]}" aria-labelledby="{s[0]}-h"><h2 id="{s[0]}-h">{esc(s[1])}</h2>{s[2]}</section>' for s in sections)
     kp = "".join(f'<div class="kpi"><div class="kpi__num">{esc(k)}</div><div class="kpi__label">{esc(v)}</div></div>' for k, v in kpis)
-    src = "".join(f"<li>{s}</li>" for s in sources)
     url = f"https://tonyabdelmalak.com/reports/{slug}.html"
     return f"""<!DOCTYPE html>
 <html lang="en">
@@ -107,7 +109,7 @@ def page(slug, title, kicker, blurb, summary, kpis, sections, datanote, sources,
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500..700;1,9..144,500..700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
   <script>document.documentElement.classList.add("js")</script>
-  <link rel="stylesheet" href="/assets/css/site.css?v=20261113">{extra_head}
+  <link rel="stylesheet" href="/assets/css/site.css?v=20270101a">{extra_head}
 </head>
 <body>
 {NAV}
@@ -118,6 +120,7 @@ def page(slug, title, kicker, blurb, summary, kpis, sections, datanote, sources,
         <p class="eyebrow">{esc(kicker)}</p>
         <h1>{esc(title)}</h1>
         <p>{summary}</p>
+        <p class="sample"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg><span>Demonstration on sample data, never client data.</span></p>
         <div class="kpis">{kp}</div>
       </div>
     </section>
@@ -125,7 +128,7 @@ def page(slug, title, kicker, blurb, summary, kpis, sections, datanote, sources,
       <aside class="report__toc" aria-label="On this page"><h2>On this page</h2><ol>{toc}</ol></aside>
       <article class="report__body">
         {body}
-        <div class="datanote"><p><strong>About the data.</strong> {datanote}</p><p><strong>Rebuilt from:</strong></p><ul>{src}</ul></div>
+        <div class="datanote"><p><strong>About the data.</strong> {datanote}</p></div>
         <section aria-labelledby="more-h"><h2 id="more-h">More reports</h2><div class="report-next">__MORE_{slug}__</div></section>
       </article>
     </div>
@@ -156,13 +159,13 @@ pages["recruitment-funnel"] = page(
     "recruitment-funnel", "Recruitment Funnel Analytics", "Case study · Recruiting",
     "Where candidates drop out of the hiring funnel, which stage takes the longest, and how time to hire trends as the process tightens.",
     "Where candidates drop out of the hiring funnel, which stage takes the longest, and what happens to time to hire when the slowest stage gets attention.",
-    [("24%", "faster time to hire (original case study)"), ("8%", "higher offer acceptance (original case study)"), ("16 days", "spent in interviewing, the longest stage")],
-    [("funnel", "Where candidates drop off", chart("c-rf-counts", rf_counts, "Candidates at each stage", "The biggest absolute drop is application to phone screen, but the interview to offer step is where qualified people stall. Streamlining interviews was the recommended lever.") +
+    [("200 to 30", "applicants to hires in the sample"), ("46 days", "from sourcing to acceptance"), ("16 days", "spent in interviewing, the longest stage")],
+    [("funnel", "Where candidates drop off", chart("c-rf-counts", rf_counts, "Candidates at each stage", "The biggest drop is application to phone screen. Interviewing takes the longest, so that is where I would start.") +
                                              chart("c-rf-conv", rf_conv, "Conversion between stages")),
      ("time", "Where the time goes", chart("c-rf-days", rf_days, "Average days in each stage", "Interviewing takes 16 of the 46 days. Automating scheduling and widening interviewer availability shortens it most.") +
                                      chart("c-rf-trend", rf_trend, "Average time to hire over six months")),
-     ("approach", "Approach", "<p>Map the pipeline end to end, from application to hire, and track conversion and time in stage by role, source and location. Then fix the slowest, leakiest stage first instead of pushing more candidates in at the top.</p><p>The original case study reports that this work cut time to hire by 24% and lifted offer acceptance by 8%. Those outcome figures are from the original write-up; the charts above use its sample data.</p>")],
-    "Charts use the sample data published with the original dashboard pages (not client data). The 24% and 8% outcomes are carried over unchanged from the original case study text. Two versions of the stage-time and trend data existed on the old site; this page uses the later interactive-dashboard version.",
+     ("approach", "Approach", "<p>Map the pipeline end to end, from application to hire, and track conversion and time in stage by role, source and location. Then fix the slowest, leakiest stage first instead of pushing more candidates in at the top.</p>")],
+    "Every chart uses sample data, not client data. There is also a <a href=\"https://public.tableau.com/views/RecruitmentFunnel_17550659994180/RecruitmentFunnel\" target=\"_blank\" rel=\"noopener\">live version on Tableau Public</a>.",
     ["interactive_cases_refined/recruitment_funnel_case.html (stage counts, conversion)", "interactive_dashboards/recruitment_funnel_dashboard.html (days in stage, time-to-hire trend)", "Index card text: &ldquo;cut time-to-hire by 24% and boosted offer acceptance by 8%&rdquo;", "Live Tableau version: <a href=\"https://public.tableau.com/views/RecruitmentFunnel_17550659994180/RecruitmentFunnel\" target=\"_blank\" rel=\"noopener\">Recruitment Funnel on Tableau Public</a>"])
 
 # ---------------------------------------------------------------- Predictive attrition
@@ -193,16 +196,16 @@ coef = {"data": [{"type": "bar", "orientation": "h", "y": feat["y"][::-1], "x": 
 pages["predictive-attrition"] = page(
     "predictive-attrition", "Predicting Turnover: AI-Driven Attrition Risk", "Case study · Machine learning",
     "A predictive attrition model that flags employees at risk of leaving, so HR can have the stay conversation early.",
-    "High turnover was draining institutional knowledge and driving up costs. This model flags employees at risk of voluntary departure so HR teams can step in early, with the model supporting human judgment, not replacing it.",
-    [("28%", "lower voluntary attrition within six months"), ("0.72", "model F1 score"), ("0.81", "model AUC")],
+    "High turnover drains institutional knowledge and drives up costs. This model flags employees at risk of voluntary departure so HR teams can step in early, with the model supporting human judgment, not replacing it.",
+    [(f"{sum(len(scatter_by[d]['x']) for d in DEPTS):,}", "employees in the sample"), ("3", "model types compared"), ("2", "strongest drivers: tenure and engagement")],
     [("drivers", "What drives risk", chart("c-pa-imp", pa_imp, "Feature importance (random forest)", "Tenure and engagement were the strongest predictors. Early-career employees and anyone whose engagement is sliding are where intervention pays off most.") +
-                                      chart("c-pa-risk", pa_risk, "How risk is spread across the workforce")),
-     ("explore", "Explore predicted risk", chart("c-pa-scatter", pa_scatter, "Predicted attrition probability by age", "Employees with frequent overtime and low job satisfaction show the highest predicted risk in this sample.", select=["All departments"] + DEPTS, caption="Each dot is one employee in the synthetic sample. Pick a department to focus on it.", height=440) +
+                                      chart("c-pa-risk", pa_risk, "How risk is spread across the workforce", caption="From a separate, smaller sample of 445 employees.")),
+     ("explore", "Explore predicted risk", chart("c-pa-scatter", pa_scatter, "Predicted attrition probability by age", None, select=["All departments"] + DEPTS, caption="Each dot is one employee in the synthetic sample. Pick a department to focus on it.", height=440) +
                                                  chart("c-pa-coef", coef, "Logistic regression coefficients (second model)", None, caption="Coefficients are not standardized, so Monthly Income looks large only because it is measured in dollars. Read this chart for direction of effect, not size; the random forest importances above are the comparable view.")),
-     ("method", "Data and method", "<ul><li><strong>Data:</strong> anonymized HRIS fields including tenure, performance ratings, compensation bands, engagement survey scores, promotion history and absence patterns. Personal identifiers removed.</li><li><strong>Features:</strong> cleaned missing values, normalized numeric fields, encoded categories and engineered signals such as time since last promotion.</li><li><strong>Model:</strong> compared logistic regression, random forests and gradient boosting; chose a random forest for its balance of accuracy and interpretability. Final F1 0.72, AUC 0.81 on a held-out test set.</li></ul>"),
-     ("ethics", "Ethics", "<p>Sensitive attributes (age, gender, ethnicity) were excluded from the production model and it was audited for disparate impact. Risk scores fed a broader retention conversation, never an automatic decision, and the work was reviewed with legal and privacy partners.</p>"),
-     ("results", "Results and lessons", "<p>HR teams aimed stay interviews and development opportunities at people flagged as high risk. Within six months, voluntary attrition was down 28% against the prior year, and the model surfaced systemic issues, such as a lack of mentoring, that shaped broader programs.</p><ul><li><strong>Data quality matters.</strong> A reliable pipeline mattered as much as the model.</li><li><strong>Collaboration is the job.</strong> HR partners, data engineers and leaders had to trust the output.</li><li><strong>Models drift.</strong> Retraining and monitoring were scheduled from day one.</li></ul>")],
-    "The exploration chart uses the synthetic employee sample published with the original interactive page (age is shown there to explore the sample; it was excluded from the production model). Importance and risk-distribution figures come from the original interactive dashboard. The 28%, 0.72 and 0.81 outcomes are carried over unchanged from the original case study.",
+     ("method", "Data and method", "<ul><li><strong>Data:</strong> sample HRIS fields including tenure, performance ratings, compensation bands, engagement survey scores, promotion history and absence patterns. No personal identifiers.</li><li><strong>Features:</strong> cleaned missing values, normalized numeric fields, encoded categories and engineered signals such as time since last promotion.</li><li><strong>Model:</strong> compared logistic regression, random forests and gradient boosting; chose a random forest for its balance of accuracy and interpretability.</li></ul>"),
+     ("ethics", "Ethics", "<p>Before a model like this goes near a real workforce, leave sensitive attributes (age, gender, ethnicity) out of it, audit it for disparate impact, and review it with legal and privacy partners. A risk score should open a retention conversation, never make an automatic decision.</p>"),
+     ("results", "How to use it", "<p>Aim stay interviews and development opportunities at the people the model flags, and look for patterns behind the scores, such as a lack of mentoring, that call for a broader program.</p><ul><li><strong>Data quality matters.</strong> A reliable pipeline matters as much as the model.</li><li><strong>Collaboration is the job.</strong> HR partners, data engineers and leaders have to trust the output.</li><li><strong>Models drift.</strong> Plan retraining and monitoring from day one.</li></ul>")],
+    "Every chart uses a synthetic employee sample. Age is shown only to explore the sample.",
     ["predictive_attrition_case_study.html (write-up, outcomes)", "interactive_dashboards/ai_attrition_dashboard.html (feature importance, risk distribution)", "interactive_cases_refined/attrition_case.html (employee-level sample, coefficients)"])
 
 # ---------------------------------------------------------------- Early (90-day) attrition
@@ -218,14 +221,14 @@ ea_uplift = {"data": [{"type": "bar", "orientation": "h", "y": ["Manager trainin
 pages["early-attrition"] = page(
     "early-attrition", "Reducing 90-Day Attrition", "Case study · Predictive and prescriptive analytics",
     "Predictive and prescriptive analytics to decide where a limited onboarding budget does the most good for early retention.",
-    "After a stretch of fast hiring, early attrition spiked. Leadership had a limited budget and a real question: redesign onboarding, train managers, offer incentives, or some mix?",
-    [("28%", "lower early attrition"), ("~40%", "less manual reporting"), ("17%", "faster new-hire ramp-up")],
-    [("impact", "What changed", chart("c-ea-cmp", ea_cmp, "Before and after the interventions", caption="Early attrition is shown in percent; reporting effort and ramp-up are indexed so that before = 100.") + chart("c-ea-line", ea_line, "90-day attrition after rollout", "Attrition fell from 35% to 25% within six months of the onboarding redesign and manager enablement.")),
-     ("levers", "Which levers worked", chart("c-ea-uplift", ea_uplift, "Estimated uplift by intervention", "Mentor assignment and a structured first day did the most for early-career cohorts; manager training mattered most where specific managers were the issue.")),
-     ("method", "Data and method", "<ul><li><strong>Data foundation:</strong> HRIS, ATS, LMS, survey and scheduling data joined into one governed dataset with PII masking, role-based access and small-cell suppression.</li><li><strong>Predictive:</strong> survival analysis (Cox proportional hazards) to see when risk peaks, and gradient boosting with SHAP values to surface drivers such as first-week schedule adherence, mentor assignment and pay-band misalignment.</li><li><strong>Uplift:</strong> a T-learner estimated the causal effect of each intervention by segment.</li><li><strong>Prescriptive:</strong> a linear program allocated budget across sites and cohorts to maximize retained days within cost and fairness limits. It recommended about 60% to onboarding redesign for the highest-risk cohorts and 40% to manager training.</li></ul>"),
-     ("outputs", "Model outputs", "<p>The original analysis outputs, shown as published (synthetic data).</p><figure class=\"panel\" style=\"margin:1rem 0\"><img src=\"/assets/img/reports/ea-shap_summary.webp\" width=\"1200\" height=\"800\" loading=\"lazy\" alt=\"SHAP feature importance: first-week schedule adherence, mentor assigned and LMS completion rate lead; offer salary band mismatch and manager span push risk up\"><figcaption class=\"note\">SHAP drivers of early attrition. Green features lower risk when present; red features raise it.</figcaption></figure><figure class=\"panel\" style=\"margin:1rem 0\"><img src=\"/assets/img/reports/ea-survival_curve.webp\" width=\"1200\" height=\"800\" loading=\"lazy\" alt=\"Survival curves over 90 days: mentored cohort stays near 47 percent at day 90 versus about 23 percent without a mentor\"><figcaption class=\"note\">Survival analysis: probability of staying over the first 90 days, mentored versus not.</figcaption></figure><figure class=\"panel\" style=\"margin:1rem 0\"><img src=\"/assets/img/reports/ea-optimization_allocation.webp\" width=\"1200\" height=\"800\" loading=\"lazy\" alt=\"Bar chart of optimal budget share: Cohort A 50 percent, Cohort B 30 percent, Cohort C 20 percent\"><figcaption class=\"note\">Prescriptive optimization: recommended budget share by cohort.</figcaption></figure>"),
-     ("results", "Results", "<p>Within one quarter of launch, early attrition fell 28% across the pilot groups, manual reporting time dropped about 40% thanks to automated pipelines and scorecards, and new-hire ramp-up improved 17% on productivity KPIs. Leaders got a clear answer on where to invest.</p>")],
-    "Charts use the sample data from the original interactive dashboard (the old site had two near-identical copies; this uses the version that also includes the uplift chart). Outcome figures are carried over unchanged from the original case study.",
+    "Picture a company where early attrition spikes after a stretch of fast hiring. Leadership has a limited budget and a real question: redesign onboarding, train managers, offer incentives, or some mix?",
+    [("35% to 25%", "90-day attrition in the sample, over six months"), ("3", "interventions compared"), ("18%", "estimated uplift from a mentor, the highest")],
+    [("impact", "What changes", chart("c-ea-cmp", ea_cmp, "Before and after the interventions", caption="Early attrition is shown in percent; reporting effort and ramp-up are indexed so that before = 100.") + chart("c-ea-line", ea_line, "90-day attrition after rollout", "In the sample, attrition falls from 35% to 25% within six months of the onboarding redesign and manager training.")),
+     ("levers", "Which levers work", chart("c-ea-uplift", ea_uplift, "Estimated uplift by intervention", "Mentor assignment and a structured first day do the most for early-career cohorts. Manager training matters most where specific managers are the issue.")),
+     ("method", "Data and method", "<ul><li><strong>Data foundation:</strong> synthetic HRIS, ATS, LMS, survey and scheduling fields in one dataset. With real data, add PII masking, role-based access and small-cell suppression.</li><li><strong>Predictive:</strong> survival analysis (Cox proportional hazards) to see when risk peaks, and gradient boosting with SHAP values to surface drivers such as first-week schedule adherence, mentor assignment and pay-band misalignment.</li><li><strong>Uplift:</strong> a T-learner estimated the causal effect of each intervention by segment.</li><li><strong>Prescriptive:</strong> a linear program allocated budget across sites and cohorts to maximize retained days within cost and fairness limits. On the sample it puts 50% of the budget in Cohort A, 30% in Cohort B and 20% in Cohort C.</li></ul>"),
+     ("outputs", "Model outputs", "<p>What the models produce on the sample data.</p><figure class=\"panel\" style=\"margin:1rem 0\"><img src=\"/assets/img/reports/ea-shap_summary.webp\" width=\"1200\" height=\"800\" loading=\"lazy\" alt=\"SHAP feature importance: first-week schedule adherence, mentor assigned and LMS completion rate lead; offer salary band mismatch and manager span push risk up\"><figcaption class=\"note\">SHAP drivers of early attrition. Green features lower risk when present; red features raise it.</figcaption></figure><figure class=\"panel\" style=\"margin:1rem 0\"><img src=\"/assets/img/reports/ea-survival_curve.webp\" width=\"1200\" height=\"800\" loading=\"lazy\" alt=\"Survival curves over 90 days: mentored cohort stays near 47 percent at day 90 versus about 23 percent without a mentor\"><figcaption class=\"note\">Survival analysis: probability of staying over the first 90 days, mentored versus not.</figcaption></figure><figure class=\"panel\" style=\"margin:1rem 0\"><img src=\"/assets/img/reports/ea-optimization_allocation.webp\" width=\"1200\" height=\"800\" loading=\"lazy\" alt=\"Bar chart of optimal budget share: Cohort A 50 percent, Cohort B 30 percent, Cohort C 20 percent\"><figcaption class=\"note\">Prescriptive optimization: recommended budget share by cohort.</figcaption></figure>"),
+     ("results", "The answer for leadership", "<p>On this sample, a mentor and a structured first day come first, and manager training goes where specific managers are the issue. That turns an open budget question into a clear place to start, and a pilot group would show whether it holds.</p>")],
+    "Every chart and model output uses synthetic sample data.",
     ["attrition_case_study.html (write-up, outcomes)", "assets/img/shap_summary.png, survival_curve.png, optimization_allocation.png (original model outputs)", "interactive_dashboards/reducing_90_day_attrition_dashboard.html (all three charts)", "interactive_cases_refined/ninety_day_attrition_case.html and prescriptive_attrition_case.html (earlier copies)"])
 
 # ---------------------------------------------------------------- Workforce planning
@@ -255,7 +258,7 @@ pages["workforce-planning"] = page(
     [("scenarios", "Headcount scenarios", chart("c-wf", {"variants": wv, "captions": caps}, "Projected headcount by scenario", "On this sample, every scenario shrinks headcount over 12 months because monthly exits outpace hires at current rates. The attrition and hiring mix decides by how much: cutting attrition 20% and hiring 20% faster ends 43% to 69% above the current-rates path, depending on the department.", select=DEPTS, height=440)),
      ("today", "Where each department starts", table(["Department", "Headcount", "Attrition rate", "Time to fill (days)", "Cost per hire", "Growth target"], summary_rows, num_cols=(1, 2, 3, 4, 5))),
      ("forecast", "Demand forecast (Tableau)", '<p>A separate history-versus-forecast view of operations headcount lives on Tableau Public.</p><p><a class="btn btn--navy" href="https://public.tableau.com/views/HistoryvsForecast/Sheet3" target="_blank" rel="noopener">Open the forecast on Tableau Public <i data-lucide="arrow-up-right"></i></a></p><img src="/workforce_forecast_preview.png" width="1000" height="600" loading="lazy" alt="Line chart of operations headcount history from 2023 and a forecast through 2026, rising from about 85 to about 155" style="border-radius:12px;border:1px solid var(--line);margin-top:1rem;background:#fff">')],
-    "Scenario lines and the summary table are the sample data from the original interactive page. The &ldquo;% above current rates&rdquo; figures are recomputed from those same lines and match the original page&rsquo;s numbers (it described them as &ldquo;compared to the baseline&rdquo;). The original page linked a CSV in a GitHub repo that no longer exists, so that link is gone.",
+    "Scenario lines and the summary table are sample data. The &ldquo;% above the current-rates path&rdquo; figures are calculated from those same lines.",
     ["interactive_cases_refined/workforce_planning_case.html (scenarios, summary table)", "workforce-forecast.html (Tableau embed)", "workforce_forecast_preview.png (forecast chart image)"])
 
 # ---------------------------------------------------------------- Engagement impact
@@ -285,10 +288,10 @@ pages["engagement-impact"] = page(
     "Engagement surveys are everywhere. The question is whether the score actually moves productivity or turnover. This page lets the data answer, department by department.",
     [(f"{max(rs.values()):+.2f}", "strongest positive correlation (Marketing)"), (f"{min(rs.values()):+.2f}", "strongest negative correlation (Engineering)"), (f"{sum(len(t['x']) for t in eng[0]['data']):,}", "employee records in the sample")],
     [("productivity", "Engagement and productivity", chart("c-eng", {"variants": ev, "captions": ecap}, "Productivity by engagement score", None, select=DEPTS, height=420) +
-                                                       chart("c-eng-r", corr_bar, "Correlation by department", "In this sample, engagement barely tracks productivity anywhere: every department is between &minus;0.19 and +0.07. The original page called Marketing&rsquo;s 0.07 a sign of &ldquo;noticeable productivity gains&rdquo;; the data doesn&rsquo;t support that, so the claim is gone. Engineering&rsquo;s slight negative relationship is the one worth a closer look.")),
+                                                       chart("c-eng-r", corr_bar, "Correlation by department", "In this sample, engagement barely tracks productivity anywhere: every department is between &minus;0.19 and +0.07. Engineering&rsquo;s slight negative relationship is the one worth a closer look.")),
      ("turnover", "Monthly turnover", chart("c-turn", {"variants": tv}, "Turnover rate by month", "Turnover in this synthetic sample is unrealistically high (around 50% a month), so read it for shape, not level.", select=DEPTS)),
      ("takeaway", "Takeaway", "<p>A survey score on its own is a weak lever. Pair engagement with the things it should change (manager quality, workload, growth) and test interventions, rather than assuming a higher score means higher output.</p>")],
-    "Every point is from the synthetic sample embedded in the original interactive page. Correlations are recomputed from those points; the original page only quoted Marketing&rsquo;s figure (0.07), which matches.",
+    "Every point is from a synthetic sample, and the correlations are calculated from those points.",
     ["interactive_cases_refined/engagement_impact_case.html (employee-level sample, monthly turnover)"])
 
 # ---------------------------------------------------------------- Diversity metrics
@@ -305,11 +308,11 @@ for i, d in enumerate(g[0]["y"]):
 pages["diversity-metrics"] = page(
     "diversity-metrics", "Diversity Metrics", "Report · Workforce composition",
     "Representation by department across race, gender and job level, in one consistent view.",
-    "Executives needed one view of representation instead of three spreadsheets. Switch between race, gender and job level to see each department&rsquo;s makeup.",
+    "Executives need one view of representation instead of three spreadsheets. Switch between race, gender and job level to see each department&rsquo;s makeup.",
     [("6", "departments"), ("3", "lenses: race, gender, job level"), (f"{sum(sum(t['x']) for t in g):,}", "employees in the sample")],
     [("composition", "Composition by department", chart("c-div", {"variants": dvars}, "Employees by department", None, select=list(dvars.keys()), height=420)),
      ("gender", "Gender share by department", table(["Department", "Employees", "Female", "Male", "Non-binary"], pct_rows, num_cols=(1, 2, 3, 4)))],
-    "All counts come from the synthetic sample in the original dashboard. Gender shares are computed from those counts.",
+    "All counts come from a synthetic sample. Gender shares are calculated from those counts.",
     ["diversity_dashboard_final.html (three charts)", "diversity-metrics.html (wrapper page)"])
 
 # ---------------------------------------------------------------- HR attrition
@@ -341,7 +344,7 @@ pages["hr-attrition"] = page(
     [("when", "When people left", chart("c-hr-trend", hr_trend, "Exits by month", "Exits cluster in 2025 (January, May and July account for 16 of 46), which is where a stay-interview program would start.")),
      ("where", "Where", chart("c-hr-dept", hr_dept, "Employees by department") + chart("c-hr-heat", hr_heat, "Satisfaction by age band and department", "The 25 to 34 band in HR (64) and Sales (65) and Engineering (66) is the lowest-satisfaction pocket.", height=380)),
      ("recent", "Most recent exits", table(["Employee", "Department", "Role", "Exit date", "Tenure (years)"], hr["recent"], num_cols=(4,)))],
-    "All values are the summary data embedded in the original dashboard, which was calculated from a synthetic 200-person dataset. Employee IDs are fictitious.",
+    "All values come from a synthetic 200-person dataset. Employee IDs are fictitious.",
     ["hr_attrition_dashboard_lite.html (embedded summary data)"])
 
 # ---------------------------------------------------------------- AI support analytics
@@ -372,7 +375,7 @@ pages["ai-support-analytics"] = page(
      ("resolution", "Resolution rate", chart("c-res", c_res, "Share of conversations resolved by intent", f"&ldquo;{lo}&rdquo; resolves least often ({min(res):.0%}). Order Status, the biggest bucket, also sits below average at {res[intents.index('Order Status')]:.0%}.")),
      ("satisfaction", "Satisfaction", chart("c-sat", c_sat, "Average satisfaction by intent", "Scores cluster near 3 out of 5 for every intent, with &ldquo;Other&rdquo; lowest. There is no intent where the assistant clearly delights.")),
      ("model", "Model performance", chart("c-mod", c_mod, "Precision, recall, F1 and misclassification by version", f"Across six versions F1 rose from {mp[2]['y'][0]:.2f} to {mp[2]['y'][-1]:.2f} and misclassification fell from {mp[3]['y'][0]:.0%} to {mp[3]['y'][-1]:.0%}."))],
-    "Values come from the four full Plotly dashboards on the old site (dashboard_*.html), which were generated from the underlying sample conversation log; resolution and satisfaction are averages per intent from that log. The old site also had smaller hand-typed versions of these charts with different numbers; those were not used because they did not match the generated dashboards.",
+    "Values come from a sample conversation log. Resolution and satisfaction are averages per intent from that log.",
     ["dashboard_intent_distribution.html", "dashboard_resolution_rate.html", "dashboard_satisfaction.html", "dashboard_model_performance.html", "interactive_cases_refined/*_case.html (earlier hand-typed copies, superseded)"])
 
 # ---------------------------------------------------------------- write + cross-links
@@ -380,6 +383,6 @@ for slug, htmltext in pages.items():
     others = [s for s in ALL if s != slug]
     i0 = list(ALL).index(slug)
     others = (others[i0:] + others[:i0])[:3]
-    more = "".join(f'<a class="card" href="/reports/{s}.html"><div class="card__body"><span class="card__kicker">{ALL[s][1]}</span><h4>{ALL[s][0]}</h4><p>{esc(ALL[s][2])}</p><span class="card__foot">Open report <i data-lucide="arrow-right"></i></span></div></a>' for s in others)
+    more = "".join(f'<a class="card" href="/reports/{s}.html"><div class="card__body"><span class="card__kicker">{ALL[s][1]}</span><h3>{ALL[s][0]}</h3><p>{esc(ALL[s][2])}</p><span class="card__foot">Open report <i data-lucide="arrow-right"></i></span></div></a>' for s in others)
     (OUT / f"{slug}.html").write_text(htmltext.replace(f"__MORE_{slug}__", more))
     print("wrote", slug)

@@ -4,7 +4,7 @@
   var reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   /* Old section links: the AI Interview Practice demo and Resume Optimizer grew into CareerPaver. */
-  var legacy = { "#interview-demo": 1, "#resume-optimizer": 1, "#ai-dashboards": "#analytics", "#featured-case-studies": "#analytics", "#projects": "#analytics", "#insights": "#writing", "#reading": "#reading" };
+  var legacy = { "#interview-demo": 1, "#resume-optimizer": 1, "#ai-dashboards": "#analytics", "#featured-case-studies": "#analytics", "#projects": "#analytics", "#insights": "#detours", "#writing": "#detours", "#reading": "#reading" };
   function routeLegacyHash() {
     var h = location.hash;
     if (!legacy[h] || h === "#reading") return;
@@ -54,6 +54,8 @@
             if (en.isIntersecting && map[en.target.id]) {
               links.forEach(function (l) { l.classList.remove("is-active"); l.removeAttribute("aria-current"); });
               map[en.target.id].classList.add("is-active"); map[en.target.id].setAttribute("aria-current", "true");
+            } else if (map[en.target.id]) {
+              map[en.target.id].classList.remove("is-active"); map[en.target.id].removeAttribute("aria-current");
             }
           });
         }, { rootMargin: "-45% 0px -50% 0px" });
@@ -75,7 +77,7 @@
       var track = rail.querySelector(".rail__track");
       var prev = rail.querySelector("[data-prev]"), next = rail.querySelector("[data-next]");
       if (!track) return;
-      function step() { var c = track.querySelector(".card"); return c ? c.getBoundingClientRect().width + 24 : track.clientWidth * 0.8; }
+      function step() { var c = track.querySelector(".card, li:not([hidden])"); return c ? c.getBoundingClientRect().width + 18 : track.clientWidth * 0.8; }
       function update() {
         var max = track.scrollWidth - track.clientWidth - 2;
         if (prev) prev.disabled = track.scrollLeft <= 2;
@@ -85,6 +87,16 @@
       if (next) next.addEventListener("click", function () { track.scrollBy({ left: step(), behavior: reduceMotion ? "auto" : "smooth" }); });
       track.addEventListener("scroll", update, { passive: true });
       window.addEventListener("resize", update);
+      /* Filter buttons: show one kind of card, or all of them */
+      var filters = rail.querySelectorAll("[data-filter]");
+      filters.forEach(function (b) {
+        b.addEventListener("click", function () {
+          var kind = b.getAttribute("data-filter");
+          filters.forEach(function (x) { x.setAttribute("aria-pressed", x === b ? "true" : "false"); });
+          Array.prototype.forEach.call(track.children, function (li) { li.hidden = !!kind && li.getAttribute("data-kind") !== kind; });
+          track.scrollLeft = 0; update();
+        });
+      });
       update();
     });
 

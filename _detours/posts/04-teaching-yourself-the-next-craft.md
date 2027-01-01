@@ -29,7 +29,7 @@ So the self-taught route is common. For a lot of workers, it's the only route on
 
 Comfort with these tools isn't widespread yet, either. In an Elon University survey of employed adults, 25% said they were already comfortable using AI at work, and 41% said they would be open to it with more training.
 
-My read: good training helps, but you don't have to wait for it to start.
+Good training helps, but you don't have to wait for it to start.
 
 ## Start with a problem you already know
 

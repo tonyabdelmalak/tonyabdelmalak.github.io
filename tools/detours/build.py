@@ -12,7 +12,7 @@ import markdown, yaml
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]
 SITE = "https://tonyabdelmalak.com"
-V = "20261114f"
+V = "20270101a"
 NAME = "Detours"
 TAGLINE = "Notes from a career that didn't go in a straight line."
 INTRO = ("Pharma sales, then more than a decade in recruiting and HR, then building AI products. "
@@ -114,19 +114,20 @@ def head(title, desc, url, og, kind="website", extra=""):
 FOOT = f"""  </main>
   <footer class="footer">
     <div class="container footer__inner">
-      <p>&copy; <span data-year>2026</span> Tony Abdelmalak · Los Angeles</p>
+      <p>&copy; <span data-year>2027</span> Tony Abdelmalak · Los Angeles</p>
       <ul class="footer__links">
         <li><a href="/">Home</a></li>
         <li><a href="/detours/">Detours</a></li>
         <li><a href="/detours/feed.xml">RSS</a></li>
         <li><a href="https://www.linkedin.com/in/tony-abdelmalak" target="_blank" rel="noopener">LinkedIn</a></li>
+        <li><a href="/privacy/">Privacy</a></li>
       </ul>
     </div>
   </footer>
   <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js" defer></script>
   <script src="/assets/js/site.js?v={V}" defer></script>
-  <link rel="stylesheet" href="/chat-widget/assets/chat/widget.css?v=20261113b">
-  <script defer src="/chat-widget/assets/chat/widget.js?v=20261113b" data-autostart></script>
+  <link rel="stylesheet" href="/chat-widget/assets/chat/widget.css?v={V}">
+  <script defer src="/chat-widget/assets/chat/widget.js?v={V}" data-autostart></script>
 </body>
 </html>
 """
@@ -142,7 +143,7 @@ AUTHOR = """      <aside class="author" aria-label="About the author">
 """
 
 
-def subscribe_block(source, heading="Get Detours by email", lede="One email a week: a real moment from my path, one published number, and one thing you can use. Free. Unsubscribe anytime."):
+def subscribe_block(source, heading="Get Detours by email", lede="One email most weeks: a real moment from my path, one published number, and one thing you can use. Free. Unsubscribe anytime."):
     if not NEWS:
         return ""
     return f"""      <section class="subscribe" id="subscribe" aria-labelledby="sub-{source}">
@@ -155,7 +156,7 @@ def subscribe_block(source, heading="Get Detours by email", lede="One email a we
           <label class="subscribe__field"><span>Email</span><input type="email" name="email" autocomplete="email" required maxlength="254"></label>
           <button class="btn btn--teal" type="submit"><i data-lucide="mail"></i>Subscribe</button>
           <p class="subscribe__msg" role="status" aria-live="polite"></p>
-          <p class="subscribe__fine">I'll send a quick email to confirm. No spam, and I never share your address.</p>
+          <p class="subscribe__fine">I'll send a quick email to confirm. No spam, and I never sell your address. <a href="/privacy/">How I use it</a>.</p>
         </form>
       </section>
 """
@@ -175,8 +176,8 @@ def post_page(p, prev, nxt):
     nav = ""
     if prev or nxt:
         nav = '<nav class="article__more" aria-label="More Detours">'
-        if nxt: nav += f'<a class="card" href="{nxt["url"]}"><div class="card__body"><span class="card__kicker">Newer · No. {nxt["no"]}</span><h4>{e(nxt["title"])}</h4><span class="card__foot">Read <i data-lucide="arrow-right"></i></span></div></a>'
-        if prev: nav += f'<a class="card" href="{prev["url"]}"><div class="card__body"><span class="card__kicker">Earlier · No. {prev["no"]}</span><h4>{e(prev["title"])}</h4><span class="card__foot">Read <i data-lucide="arrow-right"></i></span></div></a>'
+        if nxt: nav += f'<a class="card" href="{nxt["url"]}"><div class="card__body"><span class="card__kicker">Newer · No. {nxt["no"]}</span><h3>{e(nxt["title"])}</h3><span class="card__foot">Read <i data-lucide="arrow-right"></i></span></div></a>'
+        if prev: nav += f'<a class="card" href="{prev["url"]}"><div class="card__body"><span class="card__kicker">Earlier · No. {prev["no"]}</span><h3>{e(prev["title"])}</h3><span class="card__foot">Read <i data-lucide="arrow-right"></i></span></div></a>'
         nav += "</nav>"
     extra = f'\n  <script type="application/ld+json">{json.dumps(ld)}</script>'
     return (head(f"{p['title']} | {NAME} by Tony Abdelmalak", desc, p["url"], og_path(p), "article", extra) + f"""    <article class="article">
@@ -287,7 +288,7 @@ def kit_page():
     m = re.match(r"^---\n(.*?)\n---\n(.*)$", f.read_text(), re.S)
     fm, body = yaml.safe_load(m.group(1)), m.group(2).strip()
     html_body = markdown.markdown(body, extensions=["smarty"], output_format="html5").replace("<h2>", '<h2 class="article__h2">')
-    return simple_page("kit", fm["title"], "The Detour Kit", html_body + "\n" + subscribe_block("kit", "Not subscribed yet?", "Get one Detours post a week by email. Free, and you can leave anytime."), noindex=True, desc=fm["dek"])
+    return simple_page("kit", fm["title"], "The Detour Kit", html_body + "\n" + subscribe_block("kit", "Not subscribed yet?", "Get each new Detours post by email. Free, and you can leave anytime."), noindex=True, desc=fm["dek"])
 
 
 EMAIL_P = 'style="margin-top:0;margin-bottom:16px;font-family:Arial,Helvetica,sans-serif;font-size:16px;line-height:26px;color:#1e293b"'
@@ -352,12 +353,12 @@ def refresh_home(posts):
     if start not in s or PREVIEW:
         return
     pub = sorted(posts, key=lambda p: p["no"], reverse=True)[:3]
-    items = "".join(f'<li><a href="{p["url"]}"><span>No. {p["no"]}</span>{html.escape(p["title"])}</a></li>' for p in pub)
-    email_btn = '<a class="btn btn--teal btn--sm" href="/detours/#subscribe"><i data-lucide="mail"></i>Get it by email</a>' if NEWS else ""
-    inner = ('\n        <div class="detours-latest reveal"><div><p class="eyebrow">Detours, a weekly column</p>'
-             '<p class="detours-latest__lede">The story behind each turn, with the data that says a path like this is normal.</p>'
-             f'<p class="detours-latest__actions"><a class="btn btn--outline btn--sm" href="/detours/"><i data-lucide="book-open"></i>Read Detours</a>{email_btn}</p></div>'
-             f'<ol class="detours-latest__list">{items}</ol></div>\n        ')
+    curl = lambda t: html.escape(t).replace("&#x27;", "&rsquo;")
+    items = "\n".join(f'<li><a href="{p["url"]}"><small>No. {p["no"]}</small><h3>{curl(p["title"])}</h3><p>{curl(p["dek"])}</p><small>Read this one</small></a></li>' for p in pub)
+    email_btn = '<a class="btn btn--teal" href="/detours/#subscribe">Get it by email</a>' if NEWS else ""
+    inner = (f'\n<div class="head"><div><h2 id="detours-title">{NAME}</h2><p>{curl(TAGLINE)} The story behind each turn, with the data that says a path like this is normal.</p></div>'
+             f'<div class="row">{email_btn}<a class="btn btn--ghost-light" href="/detours/">All columns</a></div></div>\n'
+             f'<ul class="posts">{items}</ul>\n')
     s = re.sub(re.escape(start) + r".*?" + re.escape(end), lambda _: start + inner + end, s, count=1, flags=re.S)
     home.write_text(s)
 
@@ -385,7 +386,7 @@ def main():
     (base / "feed.xml").write_text(feed(posts))
     pages = {
         "thanks": ("Check your inbox", "One more step",
-                   "<p>I just sent you an email. Click the button inside to confirm, and the Detour Kit will be on its way.</p><p>Nothing there in a minute or two? Check your spam or promotions folder, and add detours@tonyabdelmalak.com to your contacts so the weekly email lands where you'll see it.</p>"),
+                   "<p>I just sent you an email. Click the button inside to confirm, and the Detour Kit will be on its way.</p><p>Nothing there in a minute or two? Check your spam or promotions folder, and add detours@tonyabdelmalak.com to your contacts so the emails land where you'll see it.</p>"),
         "welcome": ("You're in", "Welcome to Detours",
                     f"<p>Thanks for confirming. Your welcome email with the Detour Kit is on its way.</p><p>While you're here, the posts so far are below. And if you want more in between, I post on LinkedIn most weeks.</p><p><a class=\"btn btn--teal\" href=\"/detours/kit/\"><i data-lucide=\"gift\"></i>Open the Detour Kit</a> <a class=\"btn btn--outline\" href=\"https://www.linkedin.com/in/tony-abdelmalak\" target=\"_blank\" rel=\"noopener\"><i data-lucide=\"linkedin\"></i>Follow on LinkedIn</a></p>"
                     + "<ul>" + "".join(f'<li><a href=\"{p["url"]}\">{e(p["title"])}</a></li>' for p in posts) + "</ul>"),
